@@ -9,6 +9,9 @@ import Error from "./components/Error";
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
 import RestaurantMenu from "./components/RestaurantMenu";
 import UserContext from "./utils/UserContext";
+import { Provider } from "react-redux";
+import appStore from "./utils/AppStore";
+import Cart from "./components/Cart";
 // Episode 7 routing in our food app
 
 const Grocery = lazy(() => import("./components/Grocery")); // Lazy loading Grocery component
@@ -21,6 +24,7 @@ const AppComponent = () => {
     setUserName(data.name); // Update the state with the fetched user data
   }, []);
   return (
+    <Provider store={appStore}>
     <UserContext.Provider value={{ loggedInUser: userName, setUserName }}>
       <div className="main-container">
         <HeaderComponent />
@@ -28,6 +32,7 @@ const AppComponent = () => {
         <Outlet />
       </div>
     </UserContext.Provider>
+    </Provider>
   );
 };
 const appRouter = createBrowserRouter([
@@ -50,6 +55,10 @@ const appRouter = createBrowserRouter([
       {
         path: "/grocery",
         element:<Suspense fallback={<h1>Loading Grocery...</h1>}><Grocery /></Suspense>,
+      },
+      {
+        path: "/cart",
+        element: <Cart />,
       },
       {
         path: "/restaurants/:resId", // :resId is dynamic id's

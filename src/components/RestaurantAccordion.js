@@ -1,6 +1,17 @@
 import { useState } from "react";
 import { CDN_URL } from "../utils/constants";
-export const ItemList = ({ items = [] }) => (
+import { useDispatch } from "react-redux";
+import { addItem } from "../utils/cartSlice";
+
+export const ItemList = ({ items = [] }) => {
+
+  const dispatch = useDispatch();
+  
+  const handleAddItem = (item) => {
+    //dispatch an action to add the item to the cart
+    dispatch(addItem(item));
+  };
+  return(
   <ul className="divide-y divide-gray-100">
     {items.map((item) => {
       const info = item.card.info;
@@ -36,7 +47,8 @@ export const ItemList = ({ items = [] }) => (
               src={CDN_URL + info.imageId}
               alt={info.name}
             />
-          <button className="mt-2 rounded bg-blue-300 px-2 py-1 text-xs text-white">
+          <button className="mt-2 rounded bg-blue-300 px-2 py-1 text-xs text-white" 
+          onClick={() => handleAddItem(item)}>
             Add + 
           </button>
           </div>
@@ -44,7 +56,7 @@ export const ItemList = ({ items = [] }) => (
       );
     })}
   </ul>
-);
+)};
 
 export const Accordion = ({ title, count, isOpen, onToggle, children, level = 1 }) => (
   <div

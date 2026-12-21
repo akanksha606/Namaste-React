@@ -15,3 +15,12 @@
 - - Address
 - - Contact
     \*/
+
+
+# Redux toolkit
+- Install @redux/toolkit and react-redux
+- Build our own store
+- connect our store to our app
+- Slice (cartSlice)
+- disptach (action)
+- Selector
